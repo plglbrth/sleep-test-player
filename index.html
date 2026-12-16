@@ -71,6 +71,8 @@ nav a svg{width:22px;height:22px}nav a.on{color:var(--orange)}
 .note{border-left:4px solid var(--blue);background:var(--card);padding:12px 14px;border-radius:0 8px 8px 0;margin:8px 0 14px;font-size:15px;animation:fade .4s}
 .note b{display:block;color:var(--blue);font-size:13px;margin-bottom:2px}
 .phase{font-weight:600;font-size:13px;color:var(--red);margin:14px 0 4px}
+.about{display:flex;gap:14px;align-items:flex-start}.about img{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:center 25%;flex:none;background:var(--tint)}.about h3{margin-bottom:4px}.about p{margin:0}
+@media(max-width:380px){.about{flex-direction:column}}
 .video{aspect-ratio:16/9;border-radius:10px;background:linear-gradient(135deg,#1d2b50,#101b38);display:grid;place-items:center;position:relative;margin:8px 0 12px;border:1px solid var(--line)}
 .video span{width:58px;height:58px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 10px #0002;color:var(--orange);font-size:20px}
 .video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:10px;background:#000}
@@ -88,6 +90,11 @@ nav a svg{width:22px;height:22px}nav a.on{color:var(--orange)}
 @keyframes breathe{50%{transform:scale(.92)}}
 </style>
 <section class="screen" id="s-tonight">
+ <div class="card" id="welcome" hidden>
+  <h3>A welcome from Mark</h3>
+  <div id="vidbox"><div class="video"><span>▶</span><small>Under 60 seconds · to be recorded</small></div></div>
+  <details><summary class="muted" style="cursor:pointer">Read the draft script</summary><p style="font-size:15px;margin-top:8px">"Hello, I'm Mark Tyrrell. I've been a therapist for over 30 years, and I'm glad you're here. Fall Asleep Fast works on the part of you that's forgotten how to let go at night. You don't need to do anything clever. Just listen in bed with the lights off, and let your mind drift wherever it wants. Don't worry if you fall asleep before the end. That's the idea. And if you wake in the night, put it on again. Give it a few nights. Sleep is a habit, and habits change with repetition. Sleep well."</p></details>
+ </div>
  <details class="proto" id="proto"><summary>Prototype controls: see how the page changes over the 9 days</summary>
   <div class="row"><label>Day since sign-up <select id="daysel"></select></label>
   <label><input type="checkbox" id="boughtsel"> Bought the pack</label>
@@ -110,10 +117,10 @@ nav a svg{width:22px;height:22px}nav a.on{color:var(--orange)}
 
  <div class="card" style="display:flex;gap:12px;align-items:center"><span style="font-size:22px" aria-hidden="true">📱</span><span style="font-size:15px"><b>One tap at bedtime.</b> Add this page to your home screen so your session is ready when you are.</span></div>
 
- <div class="card" id="welcome">
-  <h3>A welcome from Mark</h3>
-  <div id="vidbox"><div class="video"><span>▶</span><small>Under 60 seconds · to be recorded</small></div></div>
-  <details><summary class="muted" style="cursor:pointer">Read the draft script</summary><p style="font-size:15px;margin-top:8px">"Hello, I'm Mark Tyrrell. I've been a therapist for over 30 years, and I'm glad you're here. Fall Asleep Fast works on the part of you that's forgotten how to let go at night. You don't need to do anything clever. Just listen in bed with the lights off, and let your mind drift wherever it wants. Don't worry if you fall asleep before the end. That's the idea. And if you wake in the night, put it on again. Give it a few nights. Sleep is a habit, and habits change with repetition. Sleep well."</p></details>
+ <div class="card about" id="about">
+  <img id="aboutimg" alt="Mark Tyrrell and Roger Elliott" loading="lazy">
+  <div><h3>About us</h3>
+  <p style="font-size:15px">We're Mark Tyrrell and Roger Elliott. Mark wrote Fall Asleep Fast and Roger narrates it. Mark has worked as a therapist since 1995. We set up Uncommon Knowledge in 1998 and Hypnosis Downloads in 2003, and we've trained more than 5,000 therapists. Well over a million people have used our sessions.</p></div>
  </div>
 
  <div id="keepbox"></div>
@@ -145,7 +152,7 @@ details.myth{border-bottom:1px solid var(--line);padding:12px 0}details.myth sum
  <p class="muted">Optional, and best in the daytime. <span id="lc">0</span> of 4 done</p>
  <div class="prog"><i id="lbar"></i></div>
 
- <div class="card"><h3>1. You already know this state</h3><p style="font-size:15px">About a minute. Hypnosis starts from a state you already know: absorbed, calm, attention turned inward. The same shift happens every night as you fall asleep.</p><div id="feelbox"></div></div>
+ <div class="card"><h3>1. You already know this state</h3><p style="font-size:15px">Hypnosis starts from a state you already know: absorbed, calm, attention turned inward. The same shift happens every night as you fall asleep.</p><div id="feelbox"></div></div>
 
  <div class="card">
   <h3>2. Is lying awake a kind of trance?</h3>
@@ -239,8 +246,12 @@ const SETTINGS = {
   audioUrl: "https://www.hypnosisdownloads.com/free/Fall-Asleep-Fast.mp3", // capital letters matter: the lower-case name returns "not found"
 
   // Mark's welcome video: a Vimeo link, a YouTube link or an .mp4 address.
-  // Leave "" until it's recorded: the welcome card is hidden on the live page.
+  // Leave "" until the professional video is filmed: the welcome card is hidden until then,
+  // and shows at the top of the Tonight tab once a link is added.
   videoUrl: "",
+
+  // Photo for the "About us" box (Mark and Roger). Swap in the Rockfield photo when ready.
+  aboutPhotoUrl: "https://cdnsun2.hypnosisdownloads.com/sites/www.hypnosisdownloads.com/themes/hypnosisnew/images/new/mark-and-roger-testimonials-photo.jpg",
 
   // HD cart (same form as the HD Assistant's "add to cart" button)
   cartUrl: "https://www.hypnosisdownloads.com/cgi-bin/sgx2/shop.cgi?tk=ct",
@@ -350,7 +361,7 @@ function renderOffer(){
  if(st.bought){b.innerHTML=`<div class="card" style="border-top:4px solid var(--green)"><h3>Your Insomnia Beater Pack</h3><p class="muted">All five sessions are yours. Start with whichever fits your nights.</p>${[['Fall Asleep Fast','Your first session']].concat(PACK).map(p=>`<div class="pk own"><span class="ic">✓</span><div><b>${p[0]}</b><span>${p[1]}</span></div></div>`).join('')}</div>`;return}
  if(st.day<=6&&!st.declined){
   b.innerHTML=`<div class="card offer"><h3>Want the full set?</h3><p style="font-size:15px">Fall Asleep Fast is one of five sessions in our Insomnia Beater Pack. Add the other four:</p>
-  ${PACK.map(p=>`<div class="pk"><span class="ic">+</span><div><b>${p[0]}</b><span>${p[1]}</span></div></div>`).join('')}
+  ${PACK.map((p,i)=>`<div class="pk"><span class="ic">${i+1}</span><div><b>${p[0]}</b><span>${p[1]}</span></div></div>`).join('')}
   <div class="review">"I listen to Go Back to Sleep in bed and I always fall asleep before making it to the end. I now look forward to going to my bed."<b>Deborah, Germany</b></div>
   <div class="price"><b>All four for $29.95</b><br><span class="muted">Normally <s style="margin:0">$75.80</s> separately</span></div>
   <p class="muted" style="margin:0">That's under $7.50 a session. Offer ends at midnight on day 6:</p>
@@ -445,7 +456,8 @@ document.getElementById('kit1').addEventListener('click',()=>setTimeout(()=>{doc
 
 /* ---------- Mark's welcome video ---------- */
 function renderVideo(){const u=(S.videoUrl||'').trim(),box=document.getElementById('vidbox');
- if(!u){if(REAL)document.getElementById('welcome').hidden=true;return}
+ if(!u)return; // no video yet: the welcome card stays hidden (Roger: wait for a pro video)
+ document.getElementById('welcome').hidden=false;
  let m,src=null;
  if((m=u.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([0-9a-f]+))?/)))src='https://player.vimeo.com/video/'+m[1]+(m[2]?'?h='+m[2]:'');
  else if((m=u.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/)))src='https://www.youtube-nocookie.com/embed/'+m[1]+'?rel=0';
@@ -472,7 +484,7 @@ let wa=store.get('wa',{});
 function renderWorry(){document.getElementById('worryq').innerHTML=WQ.map((q,i)=>`<div class="q"><span style="font-size:15px">${q}</span><span class="yn"><button class="chip ${wa[i]===1?'on':''}" data-q="${i}" data-v="1">Yes</button><button class="chip ${wa[i]===0?'on':''}" data-q="${i}" data-v="0">No</button></span></div>`).join('');
  document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{wa[b.dataset.q]=+b.dataset.v;store.set('wa',wa);renderWorry()});
  const n=Object.keys(wa).length,y=Object.values(wa).filter(v=>v===1).length;
- document.getElementById('worryres').innerHTML=n<4?'':`<div class="quote"><b>${y} of 4 are features of trance.</b> ${y>=2?'Narrowed attention, lost time, vivid inner scenes, a body responding to imagination: that\'s hypnosis. Lying awake worrying is a trance pointed at the problem. You\'re already good at going inward. Your session points that skill at sleep.':'Even so, when a worry really grips at night, most people lose track of the room. That inward turn is the same doorway hypnosis and sleep both use.'}</div>`;if(n===4)mark('worry')}
+ document.getElementById('worryres').innerHTML=n<4?'':`<div class="quote"><b>${y} of 4 are features of trance.</b> ${y>=2?'Narrowed attention, lost time, vivid inner scenes, a body responding to imagination: that\'s hypnosis. Lying awake worrying is a trance pointed at the problem showing you\'re already good at going inward. Your session uses that skill to take you into hypnosis and sleep.':'Even so, when a worry really grips at night, most people lose track of the room. That inward turn is the same doorway hypnosis and sleep both use.'}</div>`;if(n===4)mark('worry')}
 /* Short clips cut from Mark's Uncommon Hypnosis training. Each is its own Vimeo video,
    hidden on vimeo.com and embeddable only on hypnosisdownloads.com. */
 const CLIPS=[
@@ -480,7 +492,7 @@ const CLIPS=[
  {t:'Lying awake worrying is a trance too',d:'Hypnosis is narrowed attention. Worry narrows it inward, onto things that haven\'t happened, and holds you there.',v:'1255779693',img:'https://i.vimeocdn.com/video/2238198137-35b00829f62f7fe0b46d0af8e3c31e0c8161de44c8afc7d97015c5bdf339e679-d_640x360',len:157},
  {t:'Your body believes your imagination',d:'Dream of being chased and you wake up sweating. Imagine warmth, and your body can respond to that too.',v:'1255779703',img:'https://i.vimeocdn.com/video/2238198120-36c9cadb262519eee0ae603770c7aa80544cd2caa3071c9b222ce6c761c8c8a5-d_640x360',len:64},
  {t:'How the brain links a feeling to a place',d:'Pavlov\'s dogs learned to link a bell with food. We link feelings to places and moments the same way, and we can do it just by imagining them.',v:'1255779709',img:'https://i.vimeocdn.com/video/2238198125-765ff15ce8311d7fc37c7db86cebe71faa098be095c49f58ae6dcd0b13069708-d_640x360',len:92},
- {t:'Dreaming is the deepest trance of all',d:'Every night your mind builds whole worlds and you believe them completely. Hypnosis borrows that same state.',v:'1255779714',img:'https://i.vimeocdn.com/video/2238198119-4a495cea93676b652e342b3680d1cf301b60344aa900c8e0eb1f9d87b5c577ed-d_640x360',len:31}];
+ {t:'Dreaming is the deepest trance of all',d:'Every night your mind builds whole worlds and you believe them completely. Hypnosis utilizes that same state.',v:'1255779714',img:'https://i.vimeocdn.com/video/2238198119-4a495cea93676b652e342b3680d1cf301b60344aa900c8e0eb1f9d87b5c577ed-d_640x360',len:31}];
 function renderClips(){document.getElementById('clips').innerHTML=CLIPS.map((c,i)=>`<div class="card"><div class="clip" id="clip-${i}"><div class="thumb" style="background:#101b38 url(${c.img}) center/cover"><span style="background:rgba(0,0,0,.6);color:#fff;padding:0 4px;border-radius:3px">${fmt(c.len)}</span></div><div><h3 style="font-size:16px">${c.t}</h3><p style="font-size:15px">${c.d}</p><a href="#learn" data-c="${i}">Watch (${fmt(c.len)})</a></div></div></div>`).join('');
  document.querySelectorAll('[data-c]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const i=+a.dataset.c,c=CLIPS[i];
   if(playing)setPlay(false); // pause the session while a clip plays
@@ -518,6 +530,7 @@ let pl=store.get('plan',{});
 function renderPlan(){document.getElementById('plan').innerHTML=PLAN.map(p=>`<label class="day ${pl[p[0]]?'done':''} ${p[0]===st.day?'today':''}"><input type="checkbox" data-p="${p[0]}" ${pl[p[0]]?'checked':''}><div><b>${p[1]}${p[0]===st.day?'<em>Today</em>':''}</b><span>${p[2]}</span></div></label>`).join('');
  document.querySelectorAll('[data-p]').forEach(c=>c.onchange=()=>{pl[c.dataset.p]=c.checked;store.set('plan',pl);renderPlan()})}
 
+(function(){const im=document.getElementById('aboutimg');if(S.aboutPhotoUrl){im.onerror=()=>im.remove();im.src=S.aboutPhotoUrl}else im.remove()})();
 renderKeep();renderVideo();renderOffer();ui();feelStart();renderWorry();renderClips();renderParts();renderMyths();
 let jumpAt=null;
 document.getElementById('parts').addEventListener('click',e=>{const b=e.target.closest('.jump');if(!b)return;const a=+b.dataset.at;
