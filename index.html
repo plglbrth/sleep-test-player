@@ -120,9 +120,6 @@ nav a svg{width:22px;height:22px}nav a.on{color:var(--orange)}
 
  <div id="offerbox"></div>
 
- <label class="toggle"><input type="checkbox" id="cm"><span><b>Commentary mode</b><br><span class="muted">See what each part of the session is doing. Use it in the daytime, not at bedtime: it's designed to keep you interested, which is the opposite of what you want at night.</span></span></label>
- <div id="commentary"></div>
-
  <a class="card how" href="#learn"><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="25" fill="none" stroke="#219fda" stroke-width="2"/><circle cx="27" cy="27" r="18" fill="none" stroke="#70b445" stroke-width="2"/><circle cx="27" cy="27" r="11" fill="none" stroke="#f8981d" stroke-width="2"/><circle cx="27" cy="27" r="4" fill="#c4302c"/></svg>
   <span><b>Curious how this works?</b><br><span class="muted">Why falling asleep and hypnosis use the same doorway, in a few short pieces with Mark.</span></span></a>
 </section>
@@ -140,6 +137,7 @@ nav a svg{width:22px;height:22px}nav a.on{color:var(--orange)}
 .q{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .q .yn{display:flex;gap:6px;flex:none}
 details.myth{border-bottom:1px solid var(--line);padding:12px 0}details.myth summary{font-weight:600;cursor:pointer}
+.part{margin:10px 0 14px}.part q{display:block;font-style:italic;color:var(--soft);font-size:14px;margin-bottom:4px;quotes:none}.part b{display:block}
 .prog{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 16px}.prog i{display:block;height:100%;background:var(--orange);width:0;transition:width .5s}
 </style>
 <section class="screen" id="s-learn">
@@ -159,7 +157,11 @@ details.myth{border-bottom:1px solid var(--line);padding:12px 0}details.myth sum
  <div id="clips"></div>
  <p class="muted">Short clips from Mark Tyrrell's Uncommon Hypnosis training.</p>
 
- <h3 style="margin-top:22px">4. Common questions</h3>
+ <h3 style="margin-top:22px">4. What each part of the session does</h3>
+ <p class="muted">Best read in the daytime. At bedtime, just listen.</p>
+ <div class="card" id="parts"></div>
+
+ <h3 style="margin-top:22px">5. Common questions</h3>
  <div class="card" id="myths"></div>
  <div class="card" style="border-left:4px solid var(--blue)"><h3>Want to go further?</h3><p style="font-size:15px">Everything here comes from <b>Uncommon Hypnosis</b>, Mark's full training in how hypnosis works and how to use it for yourself and others.</p><a class="btn out" href="https://www.unk.com/u/course-uncommon-hypnosis/">About the course</a></div>
 </section>
@@ -371,15 +373,15 @@ function renderOffer(){
 
 /* ---------- player + commentary ---------- */
 let TOTAL=1684; // 28:04; replaced by the real length once the audio loads
-/* Commentary timings: worked out from the current session script (Volume 17) against the 28:04 recording,
-   assuming speech starts about 15 seconds in. Approximate: check them on a listen-through. */
+/* What each part of the session does: lines from the current session script (Volume 17) and a note on each.
+   Shown as a static list in How it works. The `at` values are rough positions in seconds, not used on the page. */
 const SEG=[
  {at:15,ph:'Introduction',tx:'Falling asleep isn\'t something that you do with your conscious mind. So, whenever it\'s time to sleep, there\'s nothing you need to consciously try to do.',n:['Permission to stop trying','The first idea removes the biggest obstacle: effort. Trying to sleep keeps you alert. Being told there\'s nothing to do is already a kind of relief.']},
  {at:45,ph:'Introduction',tx:'as you listen to this session repeatedly, you\'ll find you\'re falling asleep more and more comfortably and easily over time.',n:['Expect gradual change','This sets up the right expectation: improvement builds with repetition, like any habit. That stops one so-so night from feeling like failure.']},
  {at:65,ph:'Introduction',tx:'making sure your bedroom is dark and not too warm… avoid using screens for a good hour or two before bedtime',n:['Practical first','A few plain, sensible tips earn trust before anything hypnotic happens. Your thinking mind relaxes when it hears advice that makes sense.']},
  {at:110,ph:'Introduction',tx:'As you begin to fall asleep, your focus gradually changes from external to internal awareness.',n:['The shared doorway','This is exactly how hypnosis is defined: attention narrowing and turning inward. Falling asleep and going into trance start the same way, which is why hypnosis suits sleep so well.']},
  {at:130,ph:'Introduction',tx:'your body also needs to drop its core temperature in order for sleep to initiate normally… your body needs to act like a radiator.',n:['A reason to believe','The science explains why the later suggestions about warm hands and feet matter. Your conscious mind gets a reason, so it doesn\'t resist the imagery when it comes.']},
- {at:220,ph:'Introduction',tx:'people can be trained to measurably alter their core body temperature through hypnotic visualization',n:['Your body believes your imagination','The idea from the How it works tab, put to direct use: imagine warmth, and the body responds as if it were real.']},
+ {at:220,ph:'Introduction',tx:'people can be trained to measurably alter their core body temperature through hypnotic visualization',n:['Your body believes your imagination','The idea from the clips above, put to direct use: imagine warmth, and the body responds as if it were real.']},
  {at:260,ph:'Induction',tx:'and if they\'re already closed / you can just imagine them slowly closing again',n:['Whatever you\'re doing is right','Eyes open or closed, either way you\'re following along. Hypnotists call this utilisation: use what\'s already happening instead of fighting it.']},
  {at:320,ph:'Induction',tx:'each and every out-breath / taking you deeper and deeper still / that\'s it / like a deep sigh of comfort and release',n:['Riding the breath','Linking "deeper" to every out-breath ties relaxation to something you do anyway, thousands of times a night.']},
  {at:365,ph:'Induction',tx:'gliding your attention down through the body / from the crown of the head',n:['A body scan','Moving attention slowly through the body gives the mind a gentle task, which leaves no room for the day\'s thoughts. It\'s one of the inductions taught in the course.']},
@@ -397,17 +399,9 @@ const SEG=[
  {at:1645,ph:'Sleep',tx:'allowing your inner mind to work for you here / as you let go completely… into deepest rest and sleep',n:['No wake-up, on purpose','Most sessions end by bringing you back. This one doesn\'t: it ends in sleep. Falling asleep before the end means it\'s working.']}];
 const aud=document.getElementById('aud');aud.src=S.audioUrl;
 let t=0,playing=false,stopAt=null;
-const cm=document.getElementById('cm');
-const segAt=x=>{let s=SEG[0];for(const g of SEG)if(x>=g.at)s=g;return s};
-function renderComm(){const c=document.getElementById('commentary');if(!cm.checked){c.innerHTML='';return}
- const cur=segAt(t);let h='',ph='';for(const g of SEG){if(g.at>t&&g!==SEG[0])break;if(g.ph!==ph){ph=g.ph;h+=`<div class="phase">${ph}</div>`}
- h+=`<div class="tx"><p class="${g===cur?'now':''}">${esc(g.tx)}</p></div><div class="note"><b>${g.n[0]}</b>${g.n[1]}</div>`}
- c.innerHTML=h+(t<TOTAL?'<p class="muted">More notes appear as the session plays.</p>':'')+'<p class="muted">Lines are from the session script. Timings are approximate.</p>'}
-let lastComm=-1;
 function ui(){const pct=TOTAL?t/TOTAL*100:0;document.getElementById('pfill').style.width=pct+'%';document.getElementById('bar').setAttribute('aria-valuenow',Math.round(pct));document.getElementById('tnow').textContent=fmt(t);
  const pl=playing?'❚❚':'▶',lbl=playing?'Pause':'Play';for(const id of ['playb','nplay']){const e=document.getElementById(id);e.textContent=pl;e.setAttribute('aria-label',lbl)}
- if(stopAt!=null&&playing)document.getElementById('nstat').textContent='Stopping in '+fmt(Math.max(0,stopAt-t));
- const seg=segAt(t);if(seg.at!==lastComm){lastComm=seg.at;renderComm()}}
+ if(stopAt!=null&&playing)document.getElementById('nstat').textContent='Stopping in '+fmt(Math.max(0,stopAt-t));}
 function aerr(m){const e=document.getElementById('aerr');e.textContent=m;e.hidden=!m}
 function setPlay(p){if(p){aerr('');const pr=aud.play();if(pr&&pr.catch)pr.catch(()=>aerr("The session didn't start. Tap play again, or check your connection."))}else aud.pause()}
 aud.addEventListener('loadedmetadata',()=>{if(isFinite(aud.duration)&&aud.duration>0){TOTAL=aud.duration;document.getElementById('ttot').textContent=fmt(TOTAL)}});
@@ -430,7 +424,6 @@ document.getElementById('back15').onclick=back;document.getElementById('nback').
 const bar=document.getElementById('bar');
 bar.addEventListener('click',e=>{const r=bar.getBoundingClientRect();seekTo((e.clientX-r.left)/r.width*TOTAL)});
 bar.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();seekTo(aud.currentTime-15)}if(e.key==='ArrowRight'){e.preventDefault();seekTo(aud.currentTime+15)}});
-cm.onchange=renderComm;
 /* lock-screen controls */
 if('mediaSession' in navigator){try{
  navigator.mediaSession.metadata=new MediaMetadata({title:'Fall Asleep Fast',artist:'Hypnosis Downloads',album:'Your free session',artwork:[{src:WEE,sizes:'240x220',type:'image/png'}]});
@@ -493,6 +486,8 @@ function renderClips(){document.getElementById('clips').innerHTML=CLIPS.map((c,i
   track('clip_play',{clip:c.t,video_id:c.v});
   const w=store.get('watched',{});w[i]=1;store.set('watched',w);if(Object.keys(w).length>=2)mark('learn')}))}
 const MYTHS=[['What if I fall asleep before the end?','That\'s the idea. The session doesn\'t even wake you at the end. Your mind keeps taking in the suggestions as you drift off.'],['Is hypnosis safe?','Yes. It\'s a natural state of focused attention you already go into every day: absorbed in a book, the drive you don\'t remember. You can come out of it whenever you need to.'],['Will I lose control?','No. Part of you stays aware of where you are while part of you turns inward. If something needed your attention, you\'d respond.'],['What if it doesn\'t work the first night?','Give it a few nights. Sleep is a habit, and habits change with repetition. Each listen strengthens the new pattern.']];
+function renderParts(){const ph=[];for(const g of SEG){let p=ph.find(x=>x.n===g.ph);if(!p)ph.push(p={n:g.ph,items:[]});p.items.push(g)}
+ document.getElementById('parts').innerHTML=ph.map(p=>`<details class="myth"><summary>${esc(p.n)} <span class="muted">(${p.items.length})</span></summary>${p.items.map(g=>`<div class="part"><q>“${esc(g.tx)}”</q><b>${esc(g.n[0])}</b><span style="font-size:15px">${esc(g.n[1])}</span></div>`).join('')}</details>`).join('')}
 function renderMyths(){document.getElementById('myths').innerHTML=MYTHS.map(m=>`<details class="myth"><summary>${m[0]}</summary><p style="margin-top:8px;font-size:15px">${m[1]}</p></details>`).join('');
  document.querySelectorAll('details.myth').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)mark('myths')}))}
 
@@ -511,7 +506,7 @@ const PLAN=[
  [1,'Night 2','Listen again. If you wake, put it back on.'],
  [2,'Night 3','In the daytime, try "How it works": why sleep and hypnosis share a doorway.'],
  [3,'Night 4','Listen. If you wake, try warm hands, warm feet from the 3am kit.'],
- [4,'Night 5','Daytime: listen once with commentary mode on. At night, listen as normal.'],
+ [4,'Night 5','Daytime: read "What each part of the session does" in How it works. At night, listen as normal.'],
  [5,'Night 6','Listen. Notice anything that\'s different, however small.'],
  [6,'Night 7','Listen. Last day for the pack offer, if you want more sessions.'],
  [7,'Night 8','Listen. Try the longer out-breath before you press play.'],
@@ -521,7 +516,7 @@ let pl=store.get('plan',{});
 function renderPlan(){document.getElementById('plan').innerHTML=PLAN.map(p=>`<label class="day ${pl[p[0]]?'done':''} ${p[0]===st.day?'today':''}"><input type="checkbox" data-p="${p[0]}" ${pl[p[0]]?'checked':''}><div><b>${p[1]}${p[0]===st.day?'<em>Today</em>':''}</b><span>${p[2]}</span></div></label>`).join('');
  document.querySelectorAll('[data-p]').forEach(c=>c.onchange=()=>{pl[c.dataset.p]=c.checked;store.set('plan',pl);renderPlan()})}
 
-renderKeep();renderVideo();renderOffer();ui();feelStart();renderWorry();renderClips();renderMyths();renderProg();renderPlan();route();
+renderKeep();renderVideo();renderOffer();ui();feelStart();renderWorry();renderClips();renderParts();renderMyths();renderProg();renderPlan();route();
 }
 </script>
 </body>
