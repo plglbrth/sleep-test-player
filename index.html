@@ -158,7 +158,7 @@ details.myth{border-bottom:1px solid var(--line);padding:12px 0}details.myth sum
  <p class="muted">Short clips from Mark Tyrrell's Uncommon Hypnosis training.</p>
 
  <h3 style="margin-top:22px">4. What each part of the session does</h3>
- <p class="muted">Best read in the daytime. At bedtime, just listen.</p>
+ <p class="muted">Best read in the daytime. Tap a time to hear that part of the session.</p>
  <div class="card" id="parts"></div>
 
  <h3 style="margin-top:22px">5. Common questions</h3>
@@ -373,35 +373,37 @@ function renderOffer(){
 
 /* ---------- player + commentary ---------- */
 let TOTAL=1684; // 28:04; replaced by the real length once the audio loads
-/* What each part of the session does: lines from the current session script (Volume 17) and a note on each.
-   Shown as a static list in How it works. The `at` values are rough positions in seconds, not used on the page. */
+/* What each part of the session does: lines quoted word for word from the session script (Volume 17) and a note on each,
+   shown as a list in How it works. `at` = when the line starts in the recording, in seconds, confirmed from the exported captions (.itt).
+   Each note has a play button that jumps the session to that moment. */
 const SEG=[
- {at:15,ph:'Introduction',tx:'Falling asleep isn\'t something that you do with your conscious mind. So, whenever it\'s time to sleep, there\'s nothing you need to consciously try to do.',n:['Permission to stop trying','The first idea removes the biggest obstacle: effort. Trying to sleep keeps you alert. Being told there\'s nothing to do is already a kind of relief.']},
- {at:45,ph:'Introduction',tx:'as you listen to this session repeatedly, you\'ll find you\'re falling asleep more and more comfortably and easily over time.',n:['Expect gradual change','This sets up the right expectation: improvement builds with repetition, like any habit. That stops one so-so night from feeling like failure.']},
- {at:65,ph:'Introduction',tx:'making sure your bedroom is dark and not too warm… avoid using screens for a good hour or two before bedtime',n:['Practical first','A few plain, sensible tips earn trust before anything hypnotic happens. Your thinking mind relaxes when it hears advice that makes sense.']},
- {at:110,ph:'Introduction',tx:'As you begin to fall asleep, your focus gradually changes from external to internal awareness.',n:['The shared doorway','This is exactly how hypnosis is defined: attention narrowing and turning inward. Falling asleep and going into trance start the same way, which is why hypnosis suits sleep so well.']},
- {at:130,ph:'Introduction',tx:'your body also needs to drop its core temperature in order for sleep to initiate normally… your body needs to act like a radiator.',n:['A reason to believe','The science explains why the later suggestions about warm hands and feet matter. Your conscious mind gets a reason, so it doesn\'t resist the imagery when it comes.']},
- {at:220,ph:'Introduction',tx:'people can be trained to measurably alter their core body temperature through hypnotic visualization',n:['Your body believes your imagination','The idea from the clips above, put to direct use: imagine warmth, and the body responds as if it were real.']},
- {at:260,ph:'Induction',tx:'and if they\'re already closed / you can just imagine them slowly closing again',n:['Whatever you\'re doing is right','Eyes open or closed, either way you\'re following along. Hypnotists call this utilisation: use what\'s already happening instead of fighting it.']},
- {at:320,ph:'Induction',tx:'each and every out-breath / taking you deeper and deeper still / that\'s it / like a deep sigh of comfort and release',n:['Riding the breath','Linking "deeper" to every out-breath ties relaxation to something you do anyway, thousands of times a night.']},
- {at:365,ph:'Induction',tx:'gliding your attention down through the body / from the crown of the head',n:['A body scan','Moving attention slowly through the body gives the mind a gentle task, which leaves no room for the day\'s thoughts. It\'s one of the inductions taught in the course.']},
- {at:400,ph:'Induction',tx:'and there\'s no need to try to relax / and there\'s no need to try not to try',n:['Nothing to get wrong','A gently puzzling line. You can\'t fail at it, and the mild puzzle quietens the analysing mind. It takes the performance pressure off sleep.']},
- {at:540,ph:'Deepening',tx:'you know what it\'s like / do you not? / to be outside on a warm day / and the heat on the skin is something your skin knows about',n:['Borrowing a memory','Rather than inventing warmth, the session calls up warmth you\'ve already felt. Your body remembers how to do it.']},
- {at:615,ph:'Deepening',tx:'relaxing on a warm day / perhaps on vacation… allowing the eyelids to rest closed… drift in and out',n:['An everyday trance','A sleepy afternoon in the sun is a natural trance most people know. Remembering it brings back the state itself.']},
- {at:690,ph:'Deepening',tx:'all their talking might start to seem / like the sounds of a waterfall… although your ears still of course registered the sounds / but your mind doesn\'t notice anymore',n:['Describing sleep as it happens','The session describes the very process of drifting off: sounds fading, attention turning inward. Hearing it described invites you to do it.']},
- {at:775,ph:'Therapy',tx:'And now / or in a few moments / a deep warmth / can permeate the hands',n:['The core technique','Warm hands and feet help the body\'s core cool, which signals sleep. "Now or in a few moments" leaves the timing to you: either way, it\'s happening.']},
- {at:925,ph:'Therapy',tx:'as the hands and the feet / become warmer / the core of the body / can receive the message / it\'s okay to rest and sleep now',n:['Linking a cue to sleep','Warmth in the hands becomes connected with "time to sleep". Repeated over nights, that link becomes automatic: a pattern match, set up on purpose.']},
- {at:975,ph:'Therapy',tx:'a future you / naturally falling asleep like this… a consistent habit',n:['Rehearsing the new habit','You picture yourself falling asleep easily, night after night. The brain treats rehearsed experience as practice.']},
- {at:1145,ph:'Therapy',tx:'daytime thoughts are just cleared away / swept away / and become as infinitely distant / as things that occurred millions of years ago',n:['Putting the day at a distance','Worries feel urgent because they feel close. This puts them unimaginably far away, in time and space, so they lose their pull.']},
- {at:1255,ph:'Therapy',tx:'like when you\'re comfortable and warm indoors / and outside it\'s blowing a blizzard',n:['Safe inside','A contrast every body understands: cosy and protected while the weather rages. Safety is what the alert part of the brain needs before it lets go.']},
- {at:1320,ph:'Therapy',tx:'remembering from the future now / a year or more from now / having been falling fast asleep / easily and comfortably',n:['A memory of the future','Looking back from a time when the problem has gone presupposes that change has already happened.']},
- {at:1405,ph:'Therapy',tx:'when someone is so tired and exhausted / and has been trudging for mile upon mile… they fall asleep in the blink of an eye',n:['Borrowing exhaustion','A story of deep tiredness lets you feel heaviness without being told to. Stories teach the instinctive mind without argument.']},
- {at:1645,ph:'Sleep',tx:'allowing your inner mind to work for you here / as you let go completely… into deepest rest and sleep',n:['No wake-up, on purpose','Most sessions end by bringing you back. This one doesn\'t: it ends in sleep. Falling asleep before the end means it\'s working.']}];
+ {at:53,ph:'Introduction',tx:'Falling asleep isn\'t something that you do with your conscious mind. So, whenever it\'s time to sleep, there\'s nothing you need to consciously try to do.',n:['Permission to stop trying','The first idea removes the biggest obstacle: effort. Trying to sleep keeps you alert. Being told there\'s nothing to do is already a kind of relief.']},
+ {at:87,ph:'Introduction',tx:'as you listen to this session repeatedly, you\'ll find you\'re falling asleep more and more comfortably and easily over time.',n:['Expect gradual change','This sets up the right expectation: improvement builds with repetition, like any habit. That stops one so-so night from feeling like failure.']},
+ {at:102,ph:'Introduction',tx:'making sure your bedroom is dark and not too warm… avoid using screens for a good hour or two before bedtime',n:['Practical first','A few plain, sensible tips earn trust before anything hypnotic happens. Your thinking mind relaxes when it hears advice that makes sense.']},
+ {at:156,ph:'Introduction',tx:'As you begin to fall asleep, your focus gradually changes from external to internal awareness.',n:['The shared doorway','This is exactly how hypnosis is defined: attention narrowing and turning inward. Falling asleep and going into trance start the same way, which is why hypnosis suits sleep so well.']},
+ {at:182,ph:'Introduction',tx:'your body also needs to drop its core temperature in order for sleep to initiate normally… your body needs to act like a radiator.',n:['A reason to believe','The science explains why the later suggestions about warm hands and feet matter. Your conscious mind gets a reason, so it doesn\'t resist the imagery when it comes.']},
+ {at:276,ph:'Introduction',tx:'people can be trained to measurably alter their core body temperature through hypnotic visualization',n:['Your body believes your imagination','The idea from the clips above, put to direct use: imagine warmth, and the body responds as if it were real.']},
+ {at:322,ph:'Induction',tx:'and if they\'re already closed / you can just imagine them slowly closing again',n:['Whatever you\'re doing is right','Eyes open or closed, either way you\'re following along. Hypnotists call this utilisation: use what\'s already happening instead of fighting it.']},
+ {at:387,ph:'Induction',tx:'each and every out-breath / taking you deeper and deeper still / that\'s it / like a deep sigh of comfort and release',n:['Riding the breath','Linking "deeper" to every out-breath ties relaxation to something you do anyway, thousands of times a night.']},
+ {at:423,ph:'Induction',tx:'gliding your attention down through the body / from the crown of the head',n:['A body scan','Moving attention slowly through the body gives the mind a gentle task, which leaves no room for the day\'s thoughts. It\'s one of the inductions taught in the course.']},
+ {at:454,ph:'Induction',tx:'and there\'s no need to try to relax / and there\'s no need to try not to try',n:['Nothing to get wrong','A gently puzzling line. You can\'t fail at it, and the mild puzzle quietens the analysing mind. It takes the performance pressure off sleep.']},
+ {at:572,ph:'Deepening',tx:'you know what it\'s like / do you not? / to be outside on a warm day / and the heat on the skin is something your skin knows about',n:['Borrowing a memory','Rather than inventing warmth, the session calls up warmth you\'ve already felt. Your body remembers how to do it.']},
+ {at:625,ph:'Deepening',tx:'relaxing on a warm day / perhaps on vacation… allowing the eyelids to rest closed… drift in and out',n:['An everyday trance','A sleepy afternoon in the sun is a natural trance most people know. Remembering it brings back the state itself.']},
+ {at:711,ph:'Deepening',tx:'all their talking might start to seem / like the sounds of a waterfall… although your ears still of course registered the sounds / but your mind doesn\'t notice anymore',n:['Describing sleep as it happens','The session describes the very process of drifting off: sounds fading, attention turning inward. Hearing it described invites you to do it.']},
+ {at:811,ph:'Therapy',tx:'And now / or in a few moments / a deep warmth / can permeate the hands',n:['The core technique','Warm hands and feet help the body\'s core cool, which signals sleep. "Now or in a few moments" leaves the timing to you: either way, it\'s happening.']},
+ {at:941,ph:'Therapy',tx:'as the hands and the feet / become warmer / the rest of the body / the core of the body / can receive the message / it\'s okay to rest and sleep now',n:['Linking a cue to sleep','Warmth in the hands becomes connected with "time to sleep". Repeated over nights, that link becomes automatic: a pattern match, set up on purpose.']},
+ {at:984,ph:'Therapy',tx:'a future you / naturally falling asleep like this… a consistent habit',n:['Rehearsing the new habit','You picture yourself falling asleep easily, night after night. The brain treats rehearsed experience as practice.']},
+ {at:1144,ph:'Therapy',tx:'daytime thoughts are just cleared away / swept away / and become as infinitely distant / as things that occurred millions of years ago',n:['Putting the day at a distance','Worries feel urgent because they feel close. This puts them unimaginably far away, in time and space, so they lose their pull.']},
+ {at:1277,ph:'Therapy',tx:'like when you\'re comfortable and warm indoors / and outside it\'s blowing a blizzard',n:['Safe inside','A contrast every body understands: cosy and protected while the weather rages. Safety is what the alert part of the brain needs before it lets go.']},
+ {at:1360,ph:'Therapy',tx:'remembering from the future now / a year or more from now / having been falling fast asleep / easily and comfortably',n:['A memory of the future','Looking back from a time when the problem has gone presupposes that change has already happened.']},
+ {at:1469,ph:'Therapy',tx:'when someone is so tired and exhausted / and has been trudging for mile upon mile… they fall asleep in the blink of an eye',n:['Borrowing exhaustion','A story of deep tiredness lets you feel heaviness without being told to. Stories teach the instinctive mind without argument.']},
+ {at:1650,ph:'Sleep',tx:'allowing your inner mind to work for you here / as you let go completely… into deepest rest and sleep',n:['No wake-up, on purpose','Most sessions end by bringing you back. This one doesn\'t: it ends in sleep. Falling asleep before the end means it\'s working.']}];
 const aud=document.getElementById('aud');aud.src=S.audioUrl;
 let t=0,playing=false,stopAt=null;
 function ui(){const pct=TOTAL?t/TOTAL*100:0;document.getElementById('pfill').style.width=pct+'%';document.getElementById('bar').setAttribute('aria-valuenow',Math.round(pct));document.getElementById('tnow').textContent=fmt(t);
  const pl=playing?'❚❚':'▶',lbl=playing?'Pause':'Play';for(const id of ['playb','nplay']){const e=document.getElementById(id);e.textContent=pl;e.setAttribute('aria-label',lbl)}
- if(stopAt!=null&&playing)document.getElementById('nstat').textContent='Stopping in '+fmt(Math.max(0,stopAt-t));}
+ if(stopAt!=null&&playing)document.getElementById('nstat').textContent='Stopping in '+fmt(Math.max(0,stopAt-t));
+ if(typeof jumpUi==='function')jumpUi()}
 function aerr(m){const e=document.getElementById('aerr');e.textContent=m;e.hidden=!m}
 function setPlay(p){if(p){aerr('');const pr=aud.play();if(pr&&pr.catch)pr.catch(()=>aerr("The session didn't start. Tap play again, or check your connection."))}else aud.pause()}
 aud.addEventListener('loadedmetadata',()=>{if(isFinite(aud.duration)&&aud.duration>0){TOTAL=aud.duration;document.getElementById('ttot').textContent=fmt(TOTAL)}});
@@ -487,7 +489,7 @@ function renderClips(){document.getElementById('clips').innerHTML=CLIPS.map((c,i
   const w=store.get('watched',{});w[i]=1;store.set('watched',w);if(Object.keys(w).length>=2)mark('learn')}))}
 const MYTHS=[['What if I fall asleep before the end?','That\'s the idea. The session doesn\'t even wake you at the end. Your mind keeps taking in the suggestions as you drift off.'],['Is hypnosis safe?','Yes. It\'s a natural state of focused attention you already go into every day: absorbed in a book, the drive you don\'t remember. You can come out of it whenever you need to.'],['Will I lose control?','No. Part of you stays aware of where you are while part of you turns inward. If something needed your attention, you\'d respond.'],['What if it doesn\'t work the first night?','Give it a few nights. Sleep is a habit, and habits change with repetition. Each listen strengthens the new pattern.']];
 function renderParts(){const ph=[];for(const g of SEG){let p=ph.find(x=>x.n===g.ph);if(!p)ph.push(p={n:g.ph,items:[]});p.items.push(g)}
- document.getElementById('parts').innerHTML=ph.map(p=>`<details class="myth"><summary>${esc(p.n)} <span class="muted">(${p.items.length})</span></summary>${p.items.map(g=>`<div class="part"><q>“${esc(g.tx)}”</q><b>${esc(g.n[0])}</b><span style="font-size:15px">${esc(g.n[1])}</span></div>`).join('')}</details>`).join('')}
+ document.getElementById('parts').innerHTML=ph.map(p=>`<details class="myth"><summary>${esc(p.n)} <span class="muted">(${p.items.length})</span></summary>${p.items.map(g=>`<div class="part"><button class="chip jump" data-at="${g.at}" style="margin:0 0 6px" aria-label="Play from ${fmt(g.at)}">▶ ${fmt(g.at)}</button><q>“${esc(g.tx)}”</q><b>${esc(g.n[0])}</b><span style="font-size:15px">${esc(g.n[1])}</span></div>`).join('')}</details>`).join('')}
 function renderMyths(){document.getElementById('myths').innerHTML=MYTHS.map(m=>`<details class="myth"><summary>${m[0]}</summary><p style="margin-top:8px;font-size:15px">${m[1]}</p></details>`).join('');
  document.querySelectorAll('details.myth').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)mark('myths')}))}
 
@@ -516,7 +518,14 @@ let pl=store.get('plan',{});
 function renderPlan(){document.getElementById('plan').innerHTML=PLAN.map(p=>`<label class="day ${pl[p[0]]?'done':''} ${p[0]===st.day?'today':''}"><input type="checkbox" data-p="${p[0]}" ${pl[p[0]]?'checked':''}><div><b>${p[1]}${p[0]===st.day?'<em>Today</em>':''}</b><span>${p[2]}</span></div></label>`).join('');
  document.querySelectorAll('[data-p]').forEach(c=>c.onchange=()=>{pl[c.dataset.p]=c.checked;store.set('plan',pl);renderPlan()})}
 
-renderKeep();renderVideo();renderOffer();ui();feelStart();renderWorry();renderClips();renderParts();renderMyths();renderProg();renderPlan();route();
+renderKeep();renderVideo();renderOffer();ui();feelStart();renderWorry();renderClips();renderParts();renderMyths();
+let jumpAt=null;
+document.getElementById('parts').addEventListener('click',e=>{const b=e.target.closest('.jump');if(!b)return;const a=+b.dataset.at;
+ if(jumpAt===a&&playing){setPlay(false);return}
+ jumpAt=a;track('part_jump',{at:a});
+ if(isFinite(aud.duration))seekTo(a);else aud.addEventListener('loadedmetadata',()=>seekTo(a),{once:true});
+ setPlay(true);ui()});
+function jumpUi(){document.querySelectorAll('#parts .jump').forEach(b=>{const a=+b.dataset.at,on=playing&&jumpAt===a&&t>=a-2&&t<a+120;b.classList.toggle('on',on);b.textContent=(on?'❚❚ ':'▶ ')+fmt(a);b.setAttribute('aria-label',(on?'Pause at ':'Play from ')+fmt(a))})}renderProg();renderPlan();route();
 }
 </script>
 </body>
